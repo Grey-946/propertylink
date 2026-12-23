@@ -1,0 +1,11 @@
+# PropertyLink daily database backup — install with:
+#   crontab -e
+# then paste (adjust paths/user), or: crontab scripts/crontab.example
+#
+# Runs scripts/backup.sh every day at 00:00 server time.
+# Set DATABASE_URL (and optionally OBJECT_STORAGE_BUCKET /
+# OBJECT_STORAGE_ENDPOINT for S3 / DigitalOcean Spaces uploads)
+# in the environment of the cron user, e.g. in ~/.bashrc or a
+# dedicated env file sourced by the job.
+
+0 0 * * * cd /opt/propertylink && DATABASE_URL="postgresql://postgres:CHANGE_ME@localhost:5432/propertylink" ./scripts/backup.sh >> /var/log/propertylink-backup.log 2>&1

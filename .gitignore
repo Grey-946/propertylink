@@ -1,0 +1,34 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+.next/
+out/
+playwright-report/
+test-results/
+*.log
+backups/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.sql.gz
+*.dump
+*.bak
+*.backup
+
+
+# Private user uploads (identity documents)
+backend/private/verification-uploads/
+backend/private/
+
+
+# Frontend (separate repository)
+frontendnest/
+
+
+# Visual Studio cache
+.vs/
+
